@@ -38,3 +38,16 @@ def test_unknown_scenario_is_rejected():
             raise AssertionError("unknown scenario should be rejected")
     finally:
         simulation.close()
+
+def test_differential_drive_moves_towards_a_clear_goal():
+    simulation = RoboticsSimulation()
+    try:
+        start_x = simulation.state().robot.x
+        simulation.set_goal(-2.4, -3.6)
+        simulation.step(600)
+        state = simulation.state()
+        assert state.robot.x > start_x + 0.25
+        assert state.status in {"navigating", "reached"}
+    finally:
+        simulation.close()
+
