@@ -1,9 +1,7 @@
 """Run the ATLAS ROBOTICS API with Uvicorn."""
 
-import os
-
-
 if __name__ == "__main__":
+    import os
     import uvicorn
 
     uvicorn.run(
