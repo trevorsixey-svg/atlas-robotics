@@ -1,3 +1,5 @@
+# ruff: noqa: I001
+
 """Run the ATLAS ROBOTICS API with Uvicorn."""
 
 if __name__ == "__main__":
