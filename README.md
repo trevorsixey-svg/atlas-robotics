@@ -14,6 +14,7 @@ ATLAS ROBOTICS is a simulation-first engineering platform for developing and eva
 - **Differential-drive controller:** waypoint tracking with bounded linear/angular commands and wheel-velocity control.
 - **Scenario environments:** warehouse and obstacle-course layouts.
 - **FastAPI engine:** health, scenario, state, goal, step and reset endpoints.
+- **Three.js digital twin:** interactive browser-based 3D world with robot, obstacles, planned route, LiDAR rays and mission controls.
 - **Automated checks:** Python lint/tests and Next.js production build through GitHub Actions.
 
 ## Architecture
@@ -122,7 +123,7 @@ The engine runs PyBullet in DIRECT mode and does not require a local GPU or grap
 - [x] A* occupancy-grid path planning
 - [x] 360-degree LiDAR ray casting
 - [x] FastAPI simulation interface
-- [ ] Interactive Three.js digital-twin console
+- [x] Interactive Three.js digital-twin console
 - [ ] Multi-robot coordination and collision avoidance
 - [ ] Mapping and SLAM evaluation
 - [ ] Camera sensor and computer-vision perception
