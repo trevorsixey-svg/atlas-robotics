@@ -18,7 +18,7 @@ ATLAS ROBOTICS is a simulation-first engineering platform for developing and eva
 
 ## Architecture
 
-\`\`\`text
+```text
 Next.js + React Three Fiber web console
                 |
                 | HTTP / JSON
@@ -33,11 +33,11 @@ Next.js + React Three Fiber web console
    URDF robot        Occupancy grid
    Physics world     Waypoint path
    LiDAR ray casts
-\`\`\`
+```
 
 ## Repository layout
 
-\`\`\`text
+```text
 atlas-robotics/
 ├── atlas_robotics/
 │   ├── api.py
@@ -52,7 +52,7 @@ atlas-robotics/
 ├── .github/workflows/ci.yml
 ├── pyproject.toml
 └── README.md
-\`\`\`
+```
 
 ## Run locally
 
@@ -62,55 +62,55 @@ Python 3.11 is recommended. Node.js 22 is recommended for the web console.
 
 From the repository root:
 
-\`\`\`powershell
+```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 python -m atlas_robotics.main
-\`\`\`
+```
 
-The API listens on \`http://127.0.0.1:8000\`. Interactive API documentation is available at \`http://127.0.0.1:8000/docs\`.
+The API listens on `http://127.0.0.1:8000`. Interactive API documentation is available at `http://127.0.0.1:8000/docs`.
 
 ### 2. Start the 3D web console
 
 In a second terminal:
 
-\`\`\`powershell
+```powershell
 cd web
 npm install
 npm run dev
-\`\`\`
+```
 
-Open \`http://localhost:3000\`.
+Open `http://localhost:3000`.
 
-If the API is hosted elsewhere, set \`NEXT_PUBLIC_ATLAS_API_URL\` in \`web/.env.local\` and set \`ATLAS_CORS_ORIGINS\` on the API to the exact frontend origin.
+If the API is hosted elsewhere, set `NEXT_PUBLIC_ATLAS_API_URL` in `web/.env.local` and set `ATLAS_CORS_ORIGINS` on the API to the exact frontend origin.
 
 ## API endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | \`/health\` | Engine health and simulation mode |
-| GET | \`/api/scenarios\` | Available simulation scenarios |
-| GET | \`/api/state\` | Robot, path, obstacles and LiDAR state |
-| POST | \`/api/goal\` | Plan a route to an X/Y target |
-| POST | \`/api/step\` | Advance the physics simulation |
-| POST | \`/api/reset\` | Reset the world to a scenario |
+| GET | `/health` | Engine health and simulation mode |
+| GET | `/api/scenarios` | Available simulation scenarios |
+| GET | `/api/state` | Robot, path, obstacles and LiDAR state |
+| POST | `/api/goal` | Plan a route to an X/Y target |
+| POST | `/api/step` | Advance the physics simulation |
+| POST | `/api/reset` | Reset the world to a scenario |
 
 ## Tests
 
-\`\`\`powershell
+```powershell
 python -m pip install -e ".[dev]"
 ruff check atlas_robotics tests
 pytest
-\`\`\`
+```
 
 Frontend production build:
 
-\`\`\`powershell
+```powershell
 cd web
 npm install
 npm run build
-\`\`\`
+```
 
 ## Resource-conscious design
 
