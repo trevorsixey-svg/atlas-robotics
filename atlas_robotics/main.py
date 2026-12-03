@@ -2,10 +2,10 @@
 
 import os
 
-import uvicorn
-
 
 if __name__ == "__main__":
+    import uvicorn
+
     uvicorn.run(
         "atlas_robotics.api:app",
         host=os.getenv("HOST", "127.0.0.1"),
