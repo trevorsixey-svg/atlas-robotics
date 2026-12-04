@@ -26,7 +26,7 @@ jobs:
       - name: Ruff lint
         run: ruff check atlas_robotics tests
       - name: Run simulation and API tests
-        run: pytest
+        run: pytest --cov=atlas_robotics --cov-report=term-missing
 
   web-console:
     name: Next.js 3D console
