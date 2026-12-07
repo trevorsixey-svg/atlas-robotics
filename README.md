@@ -113,6 +113,29 @@ npm install
 npm run build
 ```
 
+## Engineering checks
+
+The Python CI job runs Ruff, dependency consistency checks and backend tests with a 90% coverage floor. The backend coverage report excludes only the `main.py` process-launch entrypoint; the API, planner and simulation modules remain measured. Resource warnings fail the test suite.
+
+The web-console CI job runs TypeScript, ESLint, Vitest, a high-severity npm audit and a production build. Next.js and React are pinned to patched release lines rather than floating across an unverified major upgrade.
+
+Run all local checks:
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pip check
+ruff check atlas_robotics tests
+pytest --cov=atlas_robotics --cov-report=term-missing
+
+cd web
+npm install
+npm audit --audit-level=high
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
 ## Resource-conscious design
 
 The engine runs PyBullet in DIRECT mode and does not require a local GPU or graphical desktop. The browser handles 3D rendering. This keeps the initial development stack suitable for ordinary laptops; simulation speed depends on CPU performance and browser graphics support.

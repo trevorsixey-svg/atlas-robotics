@@ -42,8 +42,14 @@ jobs:
           cache: npm
           cache-dependency-path: web/package.json
       - name: Install frontend dependencies
-        run: npm install
+        run: npm install --no-fund
+      - name: Audit frontend dependencies
+        run: npm audit --audit-level=high
       - name: Type-check frontend
         run: npm run typecheck
+      - name: Lint frontend
+        run: npm run lint
+      - name: Run frontend tests
+        run: npm test
       - name: Build production frontend
         run: npm run build
