@@ -55,7 +55,7 @@ def test_goal_endpoint_accepts_clear_route_and_rejects_occupied_goal():
 def test_goal_endpoint_rejects_non_finite_coordinates():
     response = TestClient(app).post(
         "/api/goal",
-        content='{"x": Infinity, "y": 0.0}',
+        content='{"x": "Infinity", "y": 0.0}',
         headers={"Content-Type": "application/json"},
     )
     assert response.status_code == 422
