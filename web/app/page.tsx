@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -43,9 +44,12 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    void refresh();
+    const initial = window.setTimeout(() => void refresh(), 0);
     const timer = window.setInterval(() => void refresh(), 1000);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearTimeout(initial);
+      window.clearInterval(timer);
+    };
   }, [refresh]);
 
   const minimumLidar = useMemo(() => {
@@ -97,10 +101,10 @@ export default function Home() {
   return (
     <main className="app-shell">
       <header className="topbar">
-        <a className="brand" href="/">
+        <Link className="brand" href="/">
           <span className="brand-mark"><Bot size={22} /></span>
           <span className="brand-name">ATLAS<span> ROBOTICS</span><small>AUTONOMOUS SYSTEMS LAB</small></span>
-        </a>
+        </Link>
         <div className="topbar-right">
           <span className={`connection ${connection}`}>
             {connection === "online" ? <Wifi size={14} /> : <WifiOff size={14} />}
