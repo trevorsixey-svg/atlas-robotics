@@ -40,10 +40,18 @@ def plan_path(
     robot_radius: float = 0.22,
 ) -> list[tuple[float, float]]:
     """Return an 8-connected A* path in world coordinates, including both endpoints."""
-    if resolution <= 0:
-        raise ValueError("resolution must be greater than zero")
+    if not all(math.isfinite(value) for value in (*start, *goal)):
+        raise ValueError("start and goal coordinates must be finite")
+    if not math.isfinite(resolution) or resolution <= 0:
+        raise ValueError("resolution must be finite and greater than zero")
+    if not math.isfinite(robot_radius) or robot_radius < 0:
+        raise ValueError("robot_radius must be finite and non-negative")
+    if not all(math.isfinite(value) for value in bounds):
+        raise ValueError("planning bounds must be finite")
 
     min_x, min_y, max_x, max_y = bounds
+    if min_x >= max_x or min_y >= max_y:
+        raise ValueError("planning bounds must have positive width and height")
     if not (min_x <= start[0] <= max_x and min_y <= start[1] <= max_y):
         raise ValueError("start lies outside the planning bounds")
     if not (min_x <= goal[0] <= max_x and min_y <= goal[1] <= max_y):
