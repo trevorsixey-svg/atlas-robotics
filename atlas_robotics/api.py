@@ -7,7 +7,7 @@ import threading
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from atlas_robotics.simulation import SCENARIOS, RoboticsSimulation
 
@@ -35,6 +35,8 @@ simulation = RoboticsSimulation()
 
 
 class GoalRequest(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
+
     x: float = Field(ge=-4.7, le=4.7)
     y: float = Field(ge=-4.7, le=4.7)
 
