@@ -18,7 +18,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .connection{display:flex;align-items:center;gap:7px}
 .connection.online{color:var(--teal)}.connection.offline{color:var(--red)}.connection.connecting{color:var(--amber)}
 .build-tag{border:1px solid var(--line);border-radius:5px;padding:7px 9px}
-.hero{display:flex;justify-content:space-between;align-items:end;padding:34px 0 28px;gap:20px}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;padding:34px 0 28px;gap:20px}
 .eyebrow{font:10px "DM Mono";letter-spacing:.13em;color:#82a6b8}
 .eyebrow>span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin:0 8px 1px 0;box-shadow:0 0 12px var(--teal)}
 .hero h1{font:800 clamp(32px,4vw,48px) Manrope;letter-spacing:-.045em;margin:12px 0 8px}
